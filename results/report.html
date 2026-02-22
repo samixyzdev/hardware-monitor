@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Benchmark Report &mdash; caen-vnc-mi10.engin.umich.edu</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background: #0d1117;
+    color: #c9d1d9;
+    padding: 24px;
+}
+.wrap { max-width: 1140px; margin: 0 auto; }
+h1 { color: #58a6ff; border-bottom: 2px solid #21262d; padding-bottom: 10px; margin-bottom: 20px; }
+h2 { color: #79c0ff; margin: 32px 0 12px; }
+.meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; background: #161b22; border: 1px solid #30363d;
+    border-radius: 8px; padding: 16px; margin-bottom: 24px;
+}
+.meta-item .label { color: #8b949e; font-size: .82em; margin-bottom: 2px; }
+.meta-item .value { color: #e6edf3; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; font-size: .9em; }
+th {
+    background: #161b22; color: #58a6ff;
+    padding: 10px 12px; text-align: left;
+    border: 1px solid #30363d;
+}
+td { padding: 8px 12px; border: 1px solid #21262d; }
+tr:nth-child(even) td { background: #161b22; }
+tr:hover td { background: #1c2128; }
+.c-green  { background: #0d2818 !important; color: #3fb950; font-weight: bold; }
+.c-yellow { background: #2b2900 !important; color: #d29922; font-weight: bold; }
+.c-red    { background: #2d0f0f !important; color: #f85149; font-weight: bold; }
+.legend { font-size: .82em; margin-bottom: 12px; }
+.legend span { padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
+.box {
+    background: #161b22; border: 1px solid #30363d;
+    border-radius: 8px; padding: 16px; margin-bottom: 16px;
+}
+.box ul { padding-left: 20px; }
+.box li { margin: 6px 0; }
+.hl { color: #ffa657; }
+.ok { color: #3fb950; }
+.err { color: #f85149; }
+details { margin-bottom: 12px; }
+summary {
+    cursor: pointer; color: #79c0ff;
+    padding: 10px 14px; background: #161b22;
+    border: 1px solid #30363d; border-radius: 6px;
+    user-select: none;
+}
+summary:hover { background: #1c2128; }
+pre {
+    background: #0d1117; color: #8b949e;
+    padding: 14px; border-radius: 4px;
+    overflow: auto; max-height: 420px;
+    font-size: .8em; margin-top: 8px;
+    border: 1px solid #21262d;
+}
+.eff-bar { display: inline-block; background: #1f6feb; height: 10px;
+           border-radius: 3px; vertical-align: middle; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>&#128202; Hardware Benchmark Report</h1>
+
+  <!-- System metadata -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="label">Generated</div>
+      <div class="value">2026-02-22 01:19:46</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Hostname</div>
+      <div class="value">caen-vnc-mi10.engin.umich.edu</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">CPU Model</div>
+      <div class="value">Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Total Memory</div>
+      <div class="value">17,722 MB  (17.3 GB)</div>
+    </div>
+  </div>
+
+  <!-- Scenario table -->
+  <h2>Benchmark Results Summary</h2>
+  <p class="legend">
+    Color coding:
+    <span class="c-green">&#9632; Low (&lt;30%)</span>
+    <span class="c-yellow">&#9632; Medium (30&ndash;70%)</span>
+    <span class="c-red">&#9632; High (&gt;70%)</span>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Scenario</th>
+        <th>CPU Workers</th>
+        <th>Mem (MB)</th>
+        <th>Avg CPU%</th>
+        <th>Max CPU%</th>
+        <th>Avg Mem%</th>
+        <th>Max Mem%</th>
+        <th>Avg MHz</th>
+        <th>Duration (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td><strong>baseline</strong></td>
+          <td>0</td>
+          <td>0</td>
+          <td class="c-green">0.5%</td>
+          <td>1.8%</td>
+          <td class="c-green">18.2%</td>
+          <td>18.3%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+
+        <tr>
+          <td><strong>light_load</strong></td>
+          <td>2</td>
+          <td>256</td>
+          <td class="c-green">22.9%</td>
+          <td>31.8%</td>
+          <td class="c-green">19.8%</td>
+          <td>19.8%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+
+        <tr>
+          <td><strong>medium_load</strong></td>
+          <td>4</td>
+          <td>512</td>
+          <td class="c-green">22.6%</td>
+          <td>25.5%</td>
+          <td class="c-green">21.2%</td>
+          <td>21.2%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+
+        <tr>
+          <td><strong>heavy_load</strong></td>
+          <td>8</td>
+          <td>1024</td>
+          <td class="c-green">22.7%</td>
+          <td>23.7%</td>
+          <td class="c-green">24.2%</td>
+          <td>24.2%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+
+        <tr>
+          <td><strong>cpu_only</strong></td>
+          <td>8</td>
+          <td>0</td>
+          <td class="c-green">23.0%</td>
+          <td>30.3%</td>
+          <td class="c-green">18.4%</td>
+          <td>18.4%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+
+        <tr>
+          <td><strong>mem_only</strong></td>
+          <td>0</td>
+          <td>1024</td>
+          <td class="c-green">0.5%</td>
+          <td>1.6%</td>
+          <td class="c-green">24.2%</td>
+          <td>24.2%</td>
+          <td>2594</td>
+          <td>30</td>
+        </tr>
+    </tbody>
+  </table>
+
+  <!-- Key findings -->
+  <h2>Key Findings</h2>
+  <div class="box">
+    
+    <ul>
+      <li>Highest CPU usage:
+          <span class="hl">cpu_only</span>
+          &mdash; avg 23.0%,
+          peak 30.3%
+      </li>
+      <li>Highest memory usage:
+          <span class="hl">heavy_load</span>
+          &mdash; avg 24.2%,
+          peak 24.2%
+      </li>
+      <li>Most stable CPU frequency:
+          <span class="hl">baseline</span>
+          &mdash; 2594 MHz
+          (cross-scenario mean: 2594 MHz)
+      </li>
+    </ul>
+  </div>
+
+  <!-- Anomalies -->
+  <h2>Anomalies</h2>
+  <div class="box">
+    <p class="ok">&#10003; No anomalies &mdash; all scenarios within thresholds (CPU&lt;80%, Mem&lt;85%).</p>
+  </div>
+
+  <!-- Efficiency scores -->
+  <h2>Efficiency Scores</h2>
+  <p style="font-size:.85em;margin-bottom:10px;">
+    Score = workload_units / resource_fraction &mdash; higher means more
+    computational work delivered per unit of system resource consumed.
+    Baseline (no load) always scores 0.
+  </p>
+  <div class="box">
+    <table><tr><th>Scenario</th><th>Efficiency Score</th></tr><tr><td>heavy_load</td><td>25.5645<span class="eff-bar" style="width:120px"></span></td></tr><tr><td>cpu_only</td><td>19.2957<span class="eff-bar" style="width:90px"></span></td></tr><tr><td>mem_only</td><td>16.2008<span class="eff-bar" style="width:76px"></span></td></tr><tr><td>medium_load</td><td>13.6705<span class="eff-bar" style="width:64px"></span></td></tr><tr><td>light_load</td><td>7.0406<span class="eff-bar" style="width:33px"></span></td></tr><tr><td>baseline</td><td>0.0000<span class="eff-bar" style="width:0px"></span></td></tr></table>
+  </div>
+
+  <!-- Raw data -->
+  <h2>Raw Data</h2>
+  <details>
+    <summary>&#128196; Click to expand full benchmark CSV</summary>
+    <pre>scenario,cpu_workers,mem_mb,avg_cpu_pct,max_cpu_pct,avg_mem_pct,max_mem_pct,avg_freq_mhz,duration_s
+baseline,0,0,0.53,1.77,18.25,18.26,2593.91,30
+light_load,2,256,22.86,31.78,19.75,19.77,2593.91,30
+medium_load,4,512,22.65,25.51,21.24,21.25,2593.91,30
+heavy_load,8,1024,22.72,23.73,24.22,24.23,2593.91,30
+cpu_only,8,0,23.04,30.29,18.42,18.44,2593.91,30
+mem_only,0,1024,0.48,1.56,24.21,24.21,2593.91,30
+</pre>
+  </details>
+
+</div><!-- /.wrap -->
+</body>
+</html>

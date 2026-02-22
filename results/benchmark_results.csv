@@ -1,0 +1,7 @@
+scenario,cpu_workers,mem_mb,avg_cpu_pct,max_cpu_pct,avg_mem_pct,max_mem_pct,avg_freq_mhz,duration_s
+baseline,0,0,0.53,1.77,18.25,18.26,2593.91,30
+light_load,2,256,22.86,31.78,19.75,19.77,2593.91,30
+medium_load,4,512,22.65,25.51,21.24,21.25,2593.91,30
+heavy_load,8,1024,22.72,23.73,24.22,24.23,2593.91,30
+cpu_only,8,0,23.04,30.29,18.42,18.44,2593.91,30
+mem_only,0,1024,0.48,1.56,24.21,24.21,2593.91,30
